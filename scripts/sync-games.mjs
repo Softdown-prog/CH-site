@@ -2,18 +2,26 @@ import { mkdtempSync, rmSync, cpSync, existsSync, mkdirSync, readdirSync } from 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
-const temp=mkdtempSync(join(tmpdir(),"softdown-lhs-"));
-const repo=join(temp,"A7-forge-2D-");
-const game=join(repo,"games","lan_house_simulator");
+const remote="https://github.com/Softdown-prog/Lan-House-Simulator.git";
 const output=resolve("public/play/lan-house-simulator");
 const ref=process.env.LHS_GAME_REF?.trim()||"main";
 if(!/^[a-zA-Z0-9._/-]+$/.test(ref)||ref.startsWith("-"))throw new Error("LHS_GAME_REF inválido");
-const run=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,stdio:"inherit",env:process.env,timeout:180000});
+const pinned=/^[a-fA-F0-9]{40}$/.test(ref);
+const temp=mkdtempSync(join(tmpdir(),"softdown-lhs-"));
+const game=join(temp,"Lan-House-Simulator");
+const run=(cmd,args,cwd,stdio="inherit")=>execFileSync(cmd,args,{cwd,stdio,env:process.env,timeout:180000});
 try {
-  run("git",["clone","--quiet","--depth","1","--branch",ref,"https://github.com/Softdown-prog/A7-forge-2D-.git",repo],temp);
-  // O jogo ainda não versiona package-lock; usar install até o lock ser publicado.
-  const locked=existsSync(join(game,"package-lock.json"));
-  run("npm",locked?["ci","--no-audit","--no-fund"]:["install","--no-package-lock","--no-audit","--no-fund"],game);
+  if(pinned){
+    run("git",["init","--quiet",game],temp);
+    run("git",["fetch","--quiet","--depth","1",remote,ref],game);
+    run("git",["checkout","--quiet","--detach","FETCH_HEAD"],game);
+  }else{
+    run("git",["clone","--quiet","--depth","1","--branch",ref,remote,game],temp);
+  }
+  const sha=run("git",["rev-parse","HEAD"],game,"pipe").toString().trim();
+  if(pinned&&sha!==ref.toLowerCase())throw new Error("Revisão inesperada do Lan House Simulator");
+  console.log("Lan House Simulator — revisão:",sha);
+  run("npm",["ci","--no-audit","--no-fund"],game);
   run("npm",["run","build"],game);
   const built=join(game,"dist");
   for(const file of ["index.html","style.css","js/main.js"]){
