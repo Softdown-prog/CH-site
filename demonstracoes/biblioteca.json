@@ -1,0 +1,234 @@
+{
+  "schema": "softdown-demo-library-v1",
+  "sourceCount": 31,
+  "uniqueDemonstrations": 30,
+  "webFiles": 45,
+  "bytes": 5902942,
+  "files": [
+    {
+      "path": "public/demonstracoes/biblioteca/arvore-terrania-comparacao.webp",
+      "bytes": 45172,
+      "gitBlobSha": "553eadab53648793e84f8b9a29a9c97fedaee9c2"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/arvore-terrania-prototipo.webp",
+      "bytes": 44876,
+      "gitBlobSha": "3df7578edf56f06b788502a20c5209785f91b52b"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/besouro-areia-animacao-poster.webp",
+      "bytes": 20680,
+      "gitBlobSha": "594489df07589a1ed58ed02fa3b7c3dc693efe36"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/besouro-areia-animacao.mp4",
+      "bytes": 42024,
+      "gitBlobSha": "5b6231e46bc929bfb0cef2513ca366d1511b0887"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/cacto-animacao-poster.webp",
+      "bytes": 23728,
+      "gitBlobSha": "1425d73ce6555c99ad30bbd25219827b124cb82f"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/cacto-animacao.mp4",
+      "bytes": 73821,
+      "gitBlobSha": "ccf484575a9a32144bccad4df4c59e4cd0dd9ff2"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/caranguejo-coral-movimentos-poster.webp",
+      "bytes": 6196,
+      "gitBlobSha": "70577d3b5afe67592cd1eb3e6c245e8eeeeea448"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/caranguejo-coral-movimentos.mp4",
+      "bytes": 17542,
+      "gitBlobSha": "a829f7ddc635eaae7996cf5195515ae3f5933a90"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-animacao-detalhe-poster.webp",
+      "bytes": 15494,
+      "gitBlobSha": "d1307db60d167a0781a5ed87d7957f788d6c8b83"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-animacao-detalhe.mp4",
+      "bytes": 63841,
+      "gitBlobSha": "606b1ea9aa5412a6ae183c98a299a7bc4944ec7e"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-animacao-quatro-vistas-poster.webp",
+      "bytes": 19922,
+      "gitBlobSha": "858ba0c31ed2b853cf0cf52f4a2fbc9dafd01320"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-animacao-quatro-vistas.mp4",
+      "bytes": 70813,
+      "gitBlobSha": "652bb8bc7d8082e0f5c1ed7ce00977edcedb90f7"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-comparacao-flask.webp",
+      "bytes": 36082,
+      "gitBlobSha": "66c1c0eea208dbd88e4ff86f1b9927c4abd51655"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-prancha-sprites.webp",
+      "bytes": 95910,
+      "gitBlobSha": "0667bedbe4ba584a1478ec0a81d8bc8a0a535990"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-quatro-vistas.webp",
+      "bytes": 74240,
+      "gitBlobSha": "8426ee07d1f1edae851cd66305d833589b3e28b3"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-revisao-movimento-poster.webp",
+      "bytes": 19552,
+      "gitBlobSha": "326444e2413fae23e381431f3de849a396e4409f"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/golem-revisao-movimento.mp4",
+      "bytes": 74081,
+      "gitBlobSha": "0bd3925d19c155fd493573679b41fe21663037db"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-ataque-energia-poster.webp",
+      "bytes": 7214,
+      "gitBlobSha": "64bfbf270392f13e9240674d945ddb3ad841f2af"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-ataque-energia.mp4",
+      "bytes": 18603,
+      "gitBlobSha": "703791ce0e3578521d9580f90122d9807e2ea47a"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-caminhada-costas-poster.webp",
+      "bytes": 6522,
+      "gitBlobSha": "fdd36e5747a9e0a9cff2fd9af5c73e532cb62d3d"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-caminhada-costas.mp4",
+      "bytes": 11089,
+      "gitBlobSha": "d03062b8aab8eb6fcf73acb59ff002c3414dc411"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-prancha-ataque.webp",
+      "bytes": 18916,
+      "gitBlobSha": "5ec524923cd1eec4f6771fe92f96f8486409514a"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/mago-prancha-costas.webp",
+      "bytes": 5114,
+      "gitBlobSha": "4a20324ee549358d6c7a543aa769bb0b24a5ca29"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-caminhada-a7-poster.webp",
+      "bytes": 6942,
+      "gitBlobSha": "e0673fa6a5bd6db24ddfbb179d4e0e7ebb6db63e"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-caminhada-a7.mp4",
+      "bytes": 26145,
+      "gitBlobSha": "9c656e49178371735be7f3d56753b096efef247f"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-caminhada-quatro-vistas-poster.webp",
+      "bytes": 8464,
+      "gitBlobSha": "3d76c559345e16b3808ef863fb35624369292179"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-caminhada-quatro-vistas.mp4",
+      "bytes": 19341,
+      "gitBlobSha": "e436dd0ba1c4e0ee80e7d4732390d0d401af702c"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-ch-blender-quatro-vistas-poster.webp",
+      "bytes": 11350,
+      "gitBlobSha": "808400ae8ea7ee0991315471aacb0eac32c88309"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-ch-blender-quatro-vistas.mp4",
+      "bytes": 20502,
+      "gitBlobSha": "4075adc106f83916398b5bb716903ea2c2d70f7a"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-escala-terrania.webp",
+      "bytes": 40476,
+      "gitBlobSha": "91e8db062a8032a9abe206e78dec84e1acaeeddd"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-estudo-iluminacao.webp",
+      "bytes": 21496,
+      "gitBlobSha": "4cc7983b96eb759a77264f5699f34926700cf107"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-prancha.webp",
+      "bytes": 9398,
+      "gitBlobSha": "362053dff83306b9304d1ac158cda3a2fd53e595"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/pirata-render.webp",
+      "bytes": 3768,
+      "gitBlobSha": "ab1eb0fecabbb8fca3e2f487fa52b536679983c4"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/rato-dunas-animacao-poster.webp",
+      "bytes": 9498,
+      "gitBlobSha": "1f9bb118ba67c5cec7168d287e23cbcc52b0b80f"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/rato-dunas-animacao.mp4",
+      "bytes": 16726,
+      "gitBlobSha": "4d44e17f2761273347b17b7de76f7fd81b727dbf"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/rato-dunas-estudo-escala.webp",
+      "bytes": 66800,
+      "gitBlobSha": "f88756f102bf49a960dc387abed226ce30faa0fd"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/softvideo-motion-lab-poster.webp",
+      "bytes": 9874,
+      "gitBlobSha": "445df6a791bd3daa9df76fb318395bd0bf3b9c0b"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/softvideo-motion-lab.mp4",
+      "bytes": 3238432,
+      "gitBlobSha": "c68947640838479b134ed1fe44bb7da5d5ef3a67"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/sprites-3d-pre-renderizados.webp",
+      "bytes": 48546,
+      "gitBlobSha": "acca7d9e0318205b1ddab6a6a092105476f39996"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/terrania-cavaleiro-gigante-poster.webp",
+      "bytes": 24260,
+      "gitBlobSha": "51e89bfeb72fcd5e377eb6905c3a62ad4ce4055d"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/terrania-cavaleiro-gigante.mp4",
+      "bytes": 1389364,
+      "gitBlobSha": "e9c9c8216e3e4e76b9a0356257a24512484bbd55"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/terreno-verde.webp",
+      "bytes": 17922,
+      "gitBlobSha": "af64f2189798b20ca070e8939c5a57dbd939fdea"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/vibora-animacao-poster.webp",
+      "bytes": 9828,
+      "gitBlobSha": "2efc742d61a4d9477ea6131385d71db2680d5861"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/vibora-animacao.mp4",
+      "bytes": 24942,
+      "gitBlobSha": "bdbc7f8d3a41d57714232d29d6e7f2bfb6dac0f0"
+    },
+    {
+      "path": "public/demonstracoes/biblioteca/vibora-estudo-escala.webp",
+      "bytes": 67436,
+      "gitBlobSha": "b7b3c566e66bb5219fc8c9dc7a8656de5bd93d0d"
+    }
+  ]
+}
