@@ -414,3 +414,184 @@ export const demonstrationLibrary: DemonstrationCategory[] = [
     ]
   }
 ];
+
+/** Coleção pública: os estudos antigos e novos compartilham a mesma navegação. */
+export interface GalleryCategory extends DemonstrationCategory { cover: string; }
+const crabStudy: DemonstrationStudy = {
+  "id": "caranguejo-estilizado",
+  "title": "Caranguejo estilizado",
+  "description": "Personagem procedural em cenário 3D, múltiplos ângulos e saída em sprites para jogos 2D.",
+  "items": [
+    {
+      "title": "Contexto de jogo",
+      "description": "Personagem em paisagem estilizada com vegetação, terreno, iluminação e sombras.",
+      "kind": "video",
+      "src": "/demonstracoes/caranguejo/cena-3d-caranguejo.mp4",
+      "poster": "/demonstracoes/caranguejo/cena-3d-caranguejo.png",
+      "width": 640,
+      "height": 360,
+      "seconds": 3,
+      "loop": false
+    },
+    {
+      "title": "Visualização multiângulo",
+      "description": "Personagem isolado em diferentes orientações para revisar forma e movimento.",
+      "kind": "video",
+      "src": "/demonstracoes/caranguejo/personagem-multiangulo.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 6,
+      "loop": false
+    },
+    {
+      "title": "Composição e iluminação",
+      "description": "Render da cena para revisar aparência, material e volume.",
+      "kind": "image",
+      "src": "/demonstracoes/caranguejo/cena-3d-caranguejo.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "title": "Prancha para jogos 2D",
+      "description": "Seis quadros em grade 3 × 2 com fundo transparente.",
+      "kind": "image",
+      "src": "/demonstracoes/caranguejo/prancha-caranguejo.png",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "title": "Estudo em aproximação",
+      "description": "Câmera próxima ao personagem, com diferentes ângulos e enquadramentos.",
+      "kind": "video",
+      "src": "/demonstracoes/caranguejo/camera-proxima.mp4",
+      "poster": "/demonstracoes/caranguejo/camera-proxima.png",
+      "width": 640,
+      "height": 360,
+      "seconds": 3,
+      "loop": false
+    },
+    {
+      "title": "Perspectiva próxima",
+      "description": "Estudo de composição com vegetação no primeiro plano.",
+      "kind": "image",
+      "src": "/demonstracoes/caranguejo/camera-proxima.png",
+      "width": 640,
+      "height": 360
+    }
+  ]
+};
+const worldsCategory: GalleryCategory = {
+  "id": "mundos",
+  "title": "Mundos e cenários 3D",
+  "description": "Construção de ambientes de jogo a partir de receitas procedurais, terrenos, estruturas, iluminação e câmeras.",
+  "cover": "/demonstracoes/mundos-3d/city-horizon.jpg",
+  "studies": [
+    {
+      "id": "city-horizon",
+      "title": "City Horizon — parque litorâneo",
+      "description": "Receitas reutilizáveis para atrações, urbanismo e composição costeira.",
+      "items": [
+        {
+          "title": "Parque litorâneo em movimento",
+          "description": "Roda-gigante, carrossel, atrações, embarcação e casas procedurais em composição com câmera dinâmica.",
+          "kind": "video",
+          "src": "/demonstracoes/mundos-3d/city-horizon.mp4",
+          "poster": "/demonstracoes/mundos-3d/city-horizon.jpg",
+          "width": 720,
+          "height": 406,
+          "seconds": 13,
+          "loop": false
+        },
+        {
+          "title": "Orla, urbanismo e atrações",
+          "description": "Estudo refinado de composição para mundos de jogos e maquetes urbanas.",
+          "kind": "image",
+          "src": "/demonstracoes/mundos-3d/parque-detalhado.jpg",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "title": "Receitas reutilizáveis",
+          "description": "Composição inicial de atrações e arquitetura modular.",
+          "kind": "image",
+          "src": "/demonstracoes/mundos-3d/parque-costeiro.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "ilhas-celestes",
+      "title": "Ilhas Celestes",
+      "description": "Cena de plataforma com personagem original, obstáculos, ilhas flutuantes e câmera dinâmica.",
+      "items": [
+        {
+          "title": "Personagem e câmera dinâmica",
+          "description": "Cena com 311 peças geradas por receitas do CH Blender, montagem e animação complementar no Eevee. Demonstração visual, não teste de jogo interativo.",
+          "kind": "video",
+          "src": "/demonstracoes/mundos-3d/ilhas-celestes.mp4",
+          "poster": "/demonstracoes/mundos-3d/ilhas-celestes.jpg",
+          "width": 720,
+          "height": 406,
+          "seconds": 30,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "vila-porto",
+      "title": "Vila e porto",
+      "description": "Evolução de cenário procedural: terreno, arquitetura, água e iluminação.",
+      "items": [
+        {
+          "title": "Iluminação refinada",
+          "description": "Terreno, ruas, água ondulada, vegetação e barco animado, renderizados no Eevee.",
+          "kind": "video",
+          "src": "/demonstracoes/mundos-3d/mundo-refinado.mp4",
+          "poster": "/demonstracoes/mundos-3d/mundo-refinado.jpg",
+          "width": 720,
+          "height": 406,
+          "seconds": 30,
+          "loop": false
+        },
+        {
+          "title": "Da receita ao cenário",
+          "description": "Primeiro percurso com terreno, porto, estradas, vegetação e construções.",
+          "kind": "video",
+          "src": "/demonstracoes/mundos-3d/mundo-procedural.mp4",
+          "poster": "/demonstracoes/mundos-3d/mundo-procedural.jpg",
+          "width": 640,
+          "height": 360,
+          "seconds": 30,
+          "loop": false
+        }
+      ]
+    }
+  ]
+};
+const categoryById = (id: string): DemonstrationCategory => {
+  const category = demonstrationLibrary.find(item => item.id === id);
+  if (!category) throw new Error('Unknown demonstration category: ' + id);
+  return category;
+};
+const creatures = categoryById('criaturas');
+export const galleryCategories: GalleryCategory[] = [
+  worldsCategory,
+  {...categoryById('personagens'), cover: '/demonstracoes/biblioteca/golem-quatro-vistas.webp'},
+  {...creatures, studies: [crabStudy, ...creatures.studies], cover: '/demonstracoes/caranguejo/cena-3d-caranguejo.png'},
+  {...categoryById('vegetacao'), cover: '/demonstracoes/biblioteca/terreno-verde.webp'},
+  {...categoryById('gameplay'), cover: '/demonstracoes/biblioteca/terrania-cavaleiro-gigante-poster.webp'},
+  {...categoryById('softvideo'), cover: '/demonstracoes/biblioteca/softvideo-motion-lab-poster.webp'}
+];
+export interface GalleryRouteEntry { path: string; title: string; categoryId: string; studyId?: string; }
+export const galleryRouteEntries: GalleryRouteEntry[] = galleryCategories.flatMap(category => [
+  {path: 'demonstracoes/' + category.id, title: category.title, categoryId: category.id},
+  ...category.studies.map(study => ({
+    path: 'demonstracoes/' + category.id + '/' + study.id,
+    title: study.title, categoryId: category.id, studyId: study.id
+  }))
+]);
+export const categoryMediaCount = (category: GalleryCategory): number =>
+  category.studies.reduce((count, study) => count + study.items.length, 0);
+export const studyCover = (study: DemonstrationStudy): string =>
+  study.items[0].poster || study.items[0].src;

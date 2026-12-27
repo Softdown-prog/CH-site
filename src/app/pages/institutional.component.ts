@@ -6,7 +6,7 @@ type Section = {heading: string; text: string};
 type InstitutionalPage = {eyebrow:string; title:string; introduction:string; sections:Section[]};
 const pages:Record<string,InstitutionalPage>={
   sobre:{
-    eyebrow:'INSTITUCIONAL',title:'Sobre a Softdown',introduction:'A Softdown desenvolve o A7, uma plataforma integrada de tecnologias para a criação e produção de jogos.',
+    eyebrow:'INSTITUCIONAL',title:'Sobre a Softdown',introduction:'A Softdown desenvolve o A7, uma plataforma integrada para desenvolvimento de jogos 2D/3D operada por agentes de inteligência artificial.',
     sections:[
       {heading:'Nossa atuação',text:'O A7 reúne geração procedural de assets, personagens, construção de mundos, preparação de dados, automação, renderização, motor de jogos em C++20 sobre SDL3 e produção audiovisual em um único ecossistema. O objetivo é apoiar a produção de jogos 2D e 3D, respeitando a autonomia de cada projeto.'},
       {heading:'Motor nativo em C++20',text:'O ecossistema inclui o motor de jogos desenvolvido pela Softdown sobre a biblioteca SDL3, com base reutilizável para projetos em C++20. O histórico de desenvolvimento inclui City Horizon e a fase nativa do Terranium; versões e recursos de entrega são confirmados na proposta.'},
@@ -17,10 +17,10 @@ const pages:Record<string,InstitutionalPage>={
   licenciamento:{
     eyebrow:'LICENCIAMENTO',title:'Como funciona o licenciamento',introduction:'As condições de uso são definidas em diálogo direto com a Softdown, de acordo com o projeto e o escopo de uso da plataforma A7.',
     sections:[
-      {heading:'1. Apresente sua necessidade',text:'Entre em contato informando o tipo de projeto, as capacidades de interesse, a finalidade do uso e o ambiente em que pretende utilizá-las.'},
-      {heading:'2. Definição do escopo',text:'A proposta poderá estabelecer a modalidade de licença, os componentes abrangidos, limites de instalação, finalidade, prazo, condições de atualização e remuneração. Esses itens ainda não têm valores predefinidos neste catálogo.'},
+      {heading:'1. Apresente sua necessidade',text:'Informe o tipo de jogo, os componentes de interesse, a finalidade de uso, o agente de IA e se pretende executar o A7 no Windows, em VPS ou em ambos.'},
+      {heading:'2. Definição do escopo',text:'A proposta poderá estabelecer modalidade de licença, componentes, ambientes, instalações, operação por agentes de IA, permissões, prazo, atualizações e remuneração. Esses itens ainda não têm valores predefinidos neste catálogo.'},
       {heading:'3. Formalização',text:'As permissões de uso, distribuição e exploração comercial serão descritas no instrumento acordado pelas partes. O catálogo é informativo e, por si só, não concede uma licença de uso das ferramentas.'},
-      {heading:'4. Entrega e acesso',text:'A forma de disponibilização das versões, identificação da licença e acesso aos arquivos será combinada na contratação. Este portal não realiza pagamentos nem libera downloads públicos nesta fase.'}
+      {heading:'4. Entrega e acesso',text:'A forma de disponibilização das versões, identificação da licença e acesso aos arquivos será combinada na contratação. O agente deve ter acesso autorizado ao ambiente licenciado. Serviços de IA e infraestrutura de terceiros não estão automaticamente incluídos. Este portal não realiza pagamentos nem libera downloads públicos.'}
     ]},
   privacidade:{
     eyebrow:'INFORMAÇÕES DO PORTAL',title:'Privacidade e uso do site',introduction:'Informações sobre a fase de apresentação deste portal de licenciamento.',
@@ -33,6 +33,8 @@ const pages:Record<string,InstitutionalPage>={
     ]}
 };
 const faqs:Section[]=[
+  {heading:'Como o A7 é operado?',text:'O A7 deve ser executado e operado por agentes de inteligência artificial com acesso autorizado ao ambiente e às ferramentas licenciadas. O desenvolvedor define os objetivos e supervisiona a execução.'},
+  {heading:'Posso executar o A7 no Windows ou em uma VPS?',text:'Esses são os ambientes previstos de operação. Os componentes disponíveis, requisitos de instalação e compatibilidade de cada versão são confirmados na proposta. A infraestrutura e o agente podem ter custos próprios.'},
   {heading:'O A7 é uma plataforma ou vários produtos?',text:'O A7 é uma plataforma integrada. O catálogo apresenta suas capacidades: geração procedural, personagens, mundos, dados, automação, produção audiovisual e integração 3D. A composição, disponibilidade e versões são confirmadas na proposta.'},
   {heading:'O A7 tem motor de jogos próprio?',text:'Sim. O pacote contempla o motor nativo desenvolvido pela Softdown em C++20 sobre SDL3, além das integrações em evolução com engines externas. A composição e os requisitos são confirmados na proposta de licenciamento.'},
   {heading:'O A7 contempla Unity e Unreal?',text:'Sim, CH Unity e CH Unreal fazem parte do trabalho de integração 3D em tempo real. A disponibilidade e compatibilidade das integrações serão confirmadas na demonstração ou proposta.'},
@@ -49,8 +51,16 @@ const faqs:Section[]=[
       @for(item of faqs;track item.heading){<details class="panel faq-item"><summary>{{item.heading}}</summary><p>{{item.text}}</p></details>}
     </section>
   }@else if(key==='contato'){
-    <section class="panel contact-panel institutional-body"><p class="eyebrow">CONTATO COMERCIAL</p><h2>Fale com a Softdown</h2><p>Para informações sobre a plataforma A7, modalidades ou avaliação, envie uma mensagem descrevendo seu projeto e as ferramentas de interesse.</p><p><a class="contact-mail" [href]="mail">{{email}}</a></p><a class="btn primary" [href]="mail">Abrir e-mail de contato →</a><p class="fine">Não envie senhas, tokens ou informações de pagamento por esta página.</p></section>
+    <section class="panel contact-panel institutional-body"><p class="eyebrow">CONTATO COMERCIAL</p><h2>Fale com a Softdown</h2><p>Para informações sobre a plataforma A7, modalidades ou avaliação, envie uma mensagem descrevendo o jogo, as ferramentas de interesse, o agente de IA e o ambiente (Windows ou VPS).</p><p><a class="contact-mail" [href]="mail">{{email}}</a></p><a class="btn primary" [href]="mail">Abrir e-mail de contato →</a><p class="fine">Não envie senhas, tokens ou informações de pagamento por esta página.</p></section>
   }@else{
+    @if(key==='licenciamento'){
+      <section class="license-modalities" aria-label="Modalidades de licenciamento">
+        <article class="panel"><h2>Pessoal</h2><p>Estudos, experimentos e projetos não comerciais.</p><strong>Sob consulta</strong></article>
+        <article class="panel featured"><h2>Comercial por projeto</h2><p>Licenciamento de um projeto comercial identificado.</p><strong>Sob consulta</strong></article>
+        <article class="panel"><h2>Assinatura</h2><p>Utilização recorrente conforme escopo negociado.</p><strong>Sob consulta</strong></article>
+      </section>
+      <p class="fine">Valores, permissões, ambientes e limites de instalações são definidos em negociação. <a routerLink="/operacao" class="text-link">Conheça os ambientes de operação →</a></p>
+    }
     <section class="institutional-body institutional-sections">
       @for(item of page.sections;track item.heading){<article class="panel"><h2>{{item.heading}}</h2><p>{{item.text}}</p></article>}
     </section>

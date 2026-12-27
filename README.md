@@ -8,9 +8,19 @@ A interface pública apresenta uma plataforma única e usa o catálogo local mes
 
 A página inicial apresenta imagens das demonstrações próprias (City Horizon, caranguejo procedural e Ilhas Celestes), com links diretos para a galeria. A navegação é recolhível em telas menores e as consultas de licenciamento podem abrir um rascunho de e-mail com campos para descrever o projeto. Nenhuma nova coleta de dados ou integração de pagamento foi introduzida.
 
+## Navegação pública e galeria
+
+- `/plataforma`: apresentação das nove capacidades da suíte A7 e aplicações para jogos.
+- `/operacao`: fluxo obrigatório de operação por agentes de IA, execução em Windows ou VPS e requisitos a confirmar na proposta.
+- `/demonstracoes`: catálogo de seis categorias, com 17 estudos e 42 mídias de apresentação. Cada categoria e cada estudo têm uma rota própria, derivada de `galleryRouteEntries` em `demonstration-library.data.ts`.
+- `/licenciamento`: modalidades sob consulta, definição de escopo e ambientes permitidos; nenhum checkout público.
+- O script de pós-build gera entradas HTML para todas as rotas públicas, incluindo as páginas aninhadas de categorias e estudos, sem modificar diretórios de mídia.
+
+As imagens e os vídeos existentes foram preservados; arquivos de mídia e posters não são distribuídos como pacotes licenciados nesta fase.
+
 ## Páginas institucionais
 
-Rotas públicas: `/demonstracoes`, `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
+Rotas públicas: `/plataforma`, `/operacao`, `/demonstracoes` e suas páginas de categorias e estudos, `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
 
 ## O que está incluído no código
 

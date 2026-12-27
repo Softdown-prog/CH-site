@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, writeFile, rm, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { galleryRouteEntries } from '../src/app/pages/demonstration-library.data.ts';
 import { prepareStaticRoutes, publicRoutes } from '../scripts/prepare-static-routes.mjs';
 
 test('static route entry points use the built Angular shell without touching media', async () => {
@@ -14,9 +15,10 @@ test('static route entry points use the built Angular shell without touching med
     await writeFile(join(dir, 'demonstracoes', 'preserved.txt'), 'media');
     await prepareStaticRoutes(dir);
     const routes = await readFile(new URL('../src/app/app.routes.ts', import.meta.url), 'utf8');
-    assert.equal(publicRoutes.length, 6);
+    assert.equal(publicRoutes.length, 8 + galleryRouteEntries.length);
+    assert.match(routes,/galleryRouteEntries\.map/);
     for (const route of publicRoutes) {
-      assert.ok(routes.includes("path:'" + route + "'"));
+      assert.ok(routes.includes("path:'" + route + "'") || galleryRouteEntries.some(entry => entry.path === route));
       assert.equal(await readFile(join(dir, route + '.html'), 'utf8'), html);
     }
     assert.equal(await readFile(join(dir, 'demonstracoes', 'preserved.txt'), 'utf8'), 'media');

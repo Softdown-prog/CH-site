@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {galleryCategories} from '../src/app/pages/demonstration-library.data.ts';
+const galleryMedia = galleryCategories.flatMap(category => category.studies.flatMap(study => study.items));
 import {NOTICE_KEY, noticeDismissed, rememberNotice} from '../src/app/core/notice-preference.ts';
 import {MockBackend, presentationCatalog} from '../src/app/core/mock-backend.ts';
 import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
@@ -88,25 +90,27 @@ test('aviso de privacidade guarda somente preferência de fechamento e tolera ar
 
 test('demonstrações públicas: seis mídias originais com hashes conferidos',()=>{
  const items=[["cena-3d-caranguejo.png","39cd84cbe5b4954fcae55d853e033a699f418789dbe0bb6e707ce3939780429f"],["cena-3d-caranguejo.mp4","09546483d6321c8ba9cb93ecd40637bc4036ddbbaa7f475563ba1a407ad4e258"],["prancha-caranguejo.png","c555f4e290158d3553719d1d8bb853f282eab9a959349d1d8389cf866d1fa7c1"],["personagem-multiangulo.mp4","8e2408773bec635b2e746bbee3d05f45027c245d6f927f4a894922a6b101d6b6"],["camera-proxima.png","f71f20b779fceda9078ec5d44065f451cd732fa75af769a2ff90e046ba64629a"],["camera-proxima.mp4","2613e7e74081e0660a6efcc9a26684a9a03cc450cf41b4282a4295d045a1aa3c"]];
- const page=readFileSync(new URL('../src/app/pages/demonstrations.component.ts',import.meta.url),'utf8');
- for(const [filename,sha] of items){const data=readFileSync(new URL('../public/demonstracoes/caranguejo/'+filename,import.meta.url));assert.equal(createHash('sha256').update(data).digest('hex'),sha);assert.ok(page.includes('/demonstracoes/caranguejo/'+filename));}
- assert.match(page,/preload="metadata"/);assert.doesNotMatch(page,/autoplay|download=/);
+ const page=readFileSync(new URL('../src/app/pages/demonstration-library.component.ts',import.meta.url),'utf8');
+ for(const [filename,sha] of items){const data=readFileSync(new URL('../public/demonstracoes/caranguejo/'+filename,import.meta.url));assert.equal(createHash('sha256').update(data).digest('hex'),sha);assert.ok(galleryMedia.some(media=>media.src==='/demonstracoes/caranguejo/'+filename));}
+ assert.match(page,/preload="none"/);assert.doesNotMatch(page,/autoplay|download=/);
 });
 
 test('mundos 3D: mídias próprias e integridade do manifesto',()=>{
  const items=JSON.parse(readFileSync(new URL('../demonstracoes/mundos-3d.json',import.meta.url),'utf8'));
- const page=readFileSync(new URL('../src/app/pages/demonstrations.component.ts',import.meta.url),'utf8');
+ const worlds=galleryCategories.find(category=>category.id==='mundos');
+ assert.ok(worlds);
+ const worldMedia=worlds.studies.flatMap(study=>study.items);
  assert.equal(items.length,10);
  assert.deepEqual(items.filter(x=>x.name.endsWith('.mp4')).map(x=>x.duration).sort((a,b)=>a-b),[13,30,30,30]);
  for(const x of items){
   assert.match(x.name,/^[a-z0-9-]+\.(mp4|jpg)$/);
   const data=readFileSync(new URL('../public/demonstracoes/mundos-3d/'+x.name,import.meta.url));
   assert.equal(data.length,x.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),x.sha256);
-  assert.ok(page.includes('/demonstracoes/mundos-3d/'+x.name));
+  assert.ok(worldMedia.some(media=>media.src==='/demonstracoes/mundos-3d/'+x.name||media.poster==='/demonstracoes/mundos-3d/'+x.name));
  }
- assert.match(page,/Ilhas Celestes/);
- assert.match(page,/não teste de jogo interativo/);
- assert.doesNotMatch(page,/voyager|openai|comparacao|autoplay/i);
+ assert.ok(worlds.studies.some(study=>study.title==='Ilhas Celestes'));
+ assert.match(JSON.stringify(worlds),/não teste de jogo interativo/);
+ assert.doesNotMatch(JSON.stringify(worlds),/voyager|openai|autoplay/i);
 });
 
 test('vitrine e navegação pública reaproveitam as demonstrações e o contato institucional',()=>{
@@ -117,11 +121,11 @@ test('vitrine e navegação pública reaproveitam as demonstrações e o contato
  const bootstrap=read('../src/main.ts');
  for(const image of ['mundos-3d/city-horizon.jpg','mundos-3d/ilhas-celestes.jpg','caranguejo/cena-3d-caranguejo.png']){
    const path='/demonstracoes/'+image;
-   assert.ok(home.includes(path));assert.ok(gallery.includes(path));
+   assert.ok(home.includes(path));assert.ok(galleryMedia.some(media=>media.src===path||media.poster===path));
  }
- for(const id of ['crab-title','worlds-title']){
-   assert.ok(home.includes('fragment="'+id+'"'));assert.ok(gallery.includes('id="'+id+'"'));
- }
+ for(const path of ['/demonstracoes/criaturas/caranguejo-estilizado','/demonstracoes/mundos/city-horizon','/demonstracoes/mundos/ilhas-celestes'])assert.ok(home.includes('routerLink="'+path+'"'));
+ assert.match(gallery,/galleryCategories/);
+ assert.doesNotMatch(gallery,/<video|<app-demonstration-library/);
  assert.match(bootstrap,/anchorScrolling: 'enabled'/);
  assert.match(app,/aria-controls="primary-navigation"/);
  assert.match(app,/id="primary-navigation"/);
