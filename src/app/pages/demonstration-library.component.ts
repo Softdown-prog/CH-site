@@ -34,7 +34,7 @@ import { demonstrationLibrary } from './demonstration-library.data';
                   <figure class="library-figure">
                     <div class="library-media">
                       @if (media.kind === 'video') {
-                        <video controls playsinline preload="none" [loop]="media.loop || false" [poster]="media.poster" [attr.aria-label]="media.title"><source [src]="media.src" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
+                        <video controls playsinline preload="none" [loop]="media.loop || false" [poster]="media.poster || ''" [attr.aria-label]="media.title"><source [src]="media.src" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video>
                       } @else {
                         <img [src]="media.src" [alt]="media.title" [width]="media.width" [height]="media.height" loading="lazy" decoding="async">
                       }
