@@ -1,5 +1,5 @@
 export interface DemonstrationMedia { title: string; description: string; kind: 'image' | 'video'; src: string; poster?: string; seconds?: number; loop?: boolean; width: number; height: number; }
-export interface DemonstrationStudy { id: string; title: string; description: string; items: DemonstrationMedia[]; }
+export interface DemonstrationStudy { id: string; title: string; description: string; items: [DemonstrationMedia, ...DemonstrationMedia[]]; }
 export interface DemonstrationCategory { id: string; title: string; description: string; studies: DemonstrationStudy[]; }
 export const demonstrationLibrary: DemonstrationCategory[] = [
   {
