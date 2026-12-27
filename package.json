@@ -5,8 +5,8 @@
   "description": "Portal Softdown de licenciamento das ferramentas A7",
   "scripts": {
     "start": "ng serve --configuration development",
-    "build": "ng build --configuration production",
-    "build:demo": "ng build --configuration demo",
+    "build": "ng build --configuration production && node scripts/prepare-static-routes.mjs",
+    "build:demo": "ng build --configuration demo && node scripts/prepare-static-routes.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "npm test && npm run build && npm run build:demo"
   },
