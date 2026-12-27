@@ -108,3 +108,23 @@ test('mundos 3D: mídias próprias e integridade do manifesto',()=>{
  assert.match(page,/não teste de jogo interativo/);
  assert.doesNotMatch(page,/voyager|openai|comparacao|autoplay/i);
 });
+
+test('vitrine e navegação pública reaproveitam as demonstrações e o contato institucional',()=>{
+ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+ const home=read('../src/app/pages/catalog.component.ts');
+ const gallery=read('../src/app/pages/demonstrations.component.ts');
+ const app=read('../src/app/app.component.ts');
+ const bootstrap=read('../src/main.ts');
+ for(const image of ['mundos-3d/city-horizon.jpg','mundos-3d/ilhas-celestes.jpg','caranguejo/cena-3d-caranguejo.png']){
+   const path='/demonstracoes/'+image;
+   assert.ok(home.includes(path));assert.ok(gallery.includes(path));
+ }
+ for(const id of ['crab-title','worlds-title']){
+   assert.ok(home.includes('fragment="'+id+'"'));assert.ok(gallery.includes('id="'+id+'"'));
+ }
+ assert.match(bootstrap,/anchorScrolling: 'enabled'/);
+ assert.match(app,/aria-controls="primary-navigation"/);
+ assert.match(app,/id="primary-navigation"/);
+ assert.match(home,/routerLink="\/contato"/);
+ assert.match(home,/encodeURIComponent\(body\)/);
+});

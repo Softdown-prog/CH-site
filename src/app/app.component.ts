@@ -9,9 +9,10 @@ import { CookieNoticeComponent } from './cookie-notice.component';
   selector:'sd-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet,CookieNoticeComponent],
   template:`
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topbar"><div class="shell nav">
-      <a routerLink="/" class="brand" aria-label="Softdown, início"><span class="brandmark">A7</span><span>softdown<span class="brand-sub">LICENCIAMENTO</span></span></a>
-      <nav aria-label="Principal"><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Catálogo</a><a routerLink="/demonstracoes" routerLinkActive="active">Demonstrações</a>@if(!presentationOnly){<a routerLink="/avaliacao" routerLinkActive="active">Avaliação</a><a routerLink="/cliente" routerLinkActive="active">Área do cliente</a>}<a routerLink="/sobre" routerLinkActive="active">Sobre</a><a routerLink="/licenciamento" routerLinkActive="active">Licenciamento</a><a routerLink="/faq" routerLinkActive="active">FAQ</a><a routerLink="/contato" routerLinkActive="active" class="contact-nav">Contato</a></nav>
+    <header class="topbar" (keydown.escape)="closeMenu(menuToggle)"><div class="shell nav">
+      <a routerLink="/" class="brand" aria-label="Softdown, início" (click)="menuOpen.set(false)"><span class="brandmark">A7</span><span>softdown<span class="brand-sub">LICENCIAMENTO</span></span></a>
+      <button #menuToggle type="button" class="nav-toggle" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span class="menu-icon" aria-hidden="true">{{menuOpen() ? "×" : "☰"}}</span>{{menuOpen() ? "Fechar" : "Menu"}}</button>
+      <nav id="primary-navigation" [class.is-open]="menuOpen()" aria-label="Principal" (click)="menuOpen.set(false)"><a routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact:true}">Catálogo</a><a routerLink="/demonstracoes" routerLinkActive="active" ariaCurrentWhenActive="page">Demonstrações</a>@if(!presentationOnly){<a routerLink="/avaliacao" routerLinkActive="active" ariaCurrentWhenActive="page">Avaliação</a><a routerLink="/cliente" routerLinkActive="active" ariaCurrentWhenActive="page">Área do cliente</a>}<a routerLink="/sobre" routerLinkActive="active" ariaCurrentWhenActive="page">Sobre</a><a routerLink="/licenciamento" routerLinkActive="active" ariaCurrentWhenActive="page">Licenciamento</a><a routerLink="/faq" routerLinkActive="active" ariaCurrentWhenActive="page">FAQ</a><a routerLink="/contato" routerLinkActive="active" ariaCurrentWhenActive="page" class="contact-nav">Contato</a></nav>
       @if(!presentationOnly){<div class="nav-account">
         @if(auth.customer();as customer){<span class="user-name">{{customer.name}}</span><button class="btn small secondary" (click)="logout()" [disabled]="busy()">Sair</button>}
         @else {<a class="btn small secondary" routerLink="/entrar">Entrar</a>}
@@ -19,7 +20,7 @@ import { CookieNoticeComponent } from './cookie-notice.component';
     </div></header>
     @if(presentationOnly){<div class="demo-banner">CATÁLOGO INSTITUCIONAL · Licenciamento sob consulta; sem pagamento online.</div>}@else if(demo){<div class="demo-banner">AMBIENTE DEMONSTRATIVO · Sem pagamento online.</div>}
     @if(error()){<div class="shell"><p class="notice error" role="alert">{{error()}}</p></div>}
-    <main id="conteudo" class="shell main"><router-outlet /></main>
+    <main id="conteudo" class="shell main" tabindex="-1"><router-outlet /></main>
     <footer class="footer"><div class="shell footer-inner"><div><strong>Softdown</strong><p>A7 · Plataforma integrada para desenvolvimento de jogos.</p></div><div class="footer-links"><a routerLink="/">Catálogo</a><a routerLink="/demonstracoes">Demonstrações</a>@if(!presentationOnly){<a routerLink="/avaliacao">Avaliação de 30 dias</a><a routerLink="/cliente">Minhas licenças</a>}<a routerLink="/sobre">Sobre</a><a routerLink="/licenciamento">Licenciamento</a><a routerLink="/faq">FAQ</a><a routerLink="/privacidade">Privacidade</a><a routerLink="/contato">Contato</a><a [href]="contactHref">{{email}}</a></div><span>© {{year}} Softdown</span></div></footer>
     <sd-cookie-notice />
   `
@@ -32,6 +33,8 @@ export class AppComponent {
   readonly email=environment.contactEmail;
   readonly contactHref="mailto:"+this.email+"?subject="+encodeURIComponent("Informações de licenciamento A7");
   readonly year=new Date().getFullYear();
+  readonly menuOpen=signal(false);
+  closeMenu(toggle:HTMLButtonElement):void{if(this.menuOpen()){this.menuOpen.set(false);toggle.focus();}}
   readonly busy=signal(false);
   readonly error=signal('');
   constructor(){if(!this.presentationOnly)void this.auth.ensure().catch(()=>{});}

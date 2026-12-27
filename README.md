@@ -6,6 +6,8 @@ Portal de licenciamento do A7, plataforma integrada da Softdown para desenvolvim
 
 A interface pública apresenta uma plataforma única e usa o catálogo local mesmo no build de produção enquanto `presentationOnly: true`, sem depender da futura API. É um catálogo roxo e branco, sem preço fixo, checkout ou pagamento online. Todas as modalidades são negociadas diretamente; o contato oficial é softloady@gmail.com. A configuração `presentationOnly: true` oculta as rotas de conta e avaliação até definição do back-end; as páginas já implementadas permanecem disponíveis no código para ativação futura. Não há rota pública de pagamento mesmo ao habilitar a área de cliente. Os modelos, testes do mock e o contrato de pagamentos anteriores são apenas referências para uma fase futura, não uma oferta ativa.
 
+A página inicial apresenta imagens das demonstrações próprias (City Horizon, caranguejo procedural e Ilhas Celestes), com links diretos para a galeria. A navegação é recolhível em telas menores e as consultas de licenciamento podem abrir um rascunho de e-mail com campos para descrever o projeto. Nenhuma nova coleta de dados ou integração de pagamento foi introduzida.
+
 ## Páginas institucionais
 
 Rotas públicas: `/demonstracoes`, `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.

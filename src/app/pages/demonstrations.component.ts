@@ -9,6 +9,7 @@ import { environment } from '../../environments/environment';
   <p>Exemplos visuais do fluxo de criação procedural e produção 2D/3D. Explore personagens, pranchas de sprites e mundos procedurais construídos com ferramentas da Softdown.</p>
   <div class="actions"><a class="btn primary" [href]="contactHref">Solicitar demonstração comercial →</a><a class="btn secondary" routerLink="/">Conhecer a plataforma</a></div>
 </section>
+<nav class="demo-jump" aria-label="Categorias de demonstrações"><a routerLink="/demonstracoes" fragment="crab-title">Personagens e sprites <span aria-hidden="true">↓</span></a><a routerLink="/demonstracoes" fragment="worlds-title">Mundos 3D <span aria-hidden="true">↓</span></a></nav>
 <section class="section" aria-labelledby="crab-title">
   <div class="section-head"><div><p class="eyebrow">01 / PERSONAGEM PROCEDURAL</p><h2 id="crab-title">Caranguejo estilizado</h2><p>Cena 3D, visualização multiângulo e prancha de sprites fornecidas pela Softdown.</p></div><span class="chip">Demonstração visual</span></div>
   <div class="demo-media-grid">

@@ -12,6 +12,6 @@ bootstrapApplication(AppComponent, {
   providers: [
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     provideHttpClient(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' }))
+    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }))
   ]
 }).catch(error => console.error('Falha ao inicializar o portal.', error));
