@@ -1,7 +1,7 @@
 node_modules/
 dist/
-.astro/
+.angular/
+.env*
+!.env.example
+*.log
 .DS_Store
-
-# Jogos HTML5 compilados a partir de seus repositórios originais
-public/play/
